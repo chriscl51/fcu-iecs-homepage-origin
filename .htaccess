@@ -1,0 +1,55 @@
+# Enable gzip compression
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json
+</IfModule>
+
+# Browser caching with efficient lifetimes
+<IfModule mod_expires.c>
+  ExpiresActive On
+  
+  # Cache images for 1 year (very rarely change)
+  ExpiresByType image/jpeg "access plus 1 year"
+  ExpiresByType image/gif "access plus 1 year"
+  ExpiresByType image/png "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
+  ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/x-icon "access plus 1 year"
+  
+  # Cache fonts for 1 year
+  ExpiresByType font/ttf "access plus 1 year"
+  ExpiresByType font/otf "access plus 1 year"
+  ExpiresByType font/woff "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType application/font-woff "access plus 1 year"
+  
+  # Cache CSS and JS for 30 days (hashed filenames)
+  ExpiresByType text/css "access plus 30 days"
+  ExpiresByType application/javascript "access plus 30 days"
+  ExpiresByType text/javascript "access plus 30 days"
+  
+  # Cache HTML for 1 day
+  ExpiresByType text/html "access plus 1 day"
+</IfModule>
+
+# Set cache control headers
+<IfModule mod_headers.c>
+  # Images, fonts - cache for 1 year
+  <FilesMatch "\.(jpg|jpeg|png|gif|webp|svg|woff|woff2|ttf|otf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </IfModule>
+  
+  # Hashed CSS and JS - cache for 30 days
+  <FilesMatch "\.(css|js)\.[\da-f]{10,}\.js$|\.[\da-f]{10,}\.css$"">
+    Header set Cache-Control "public, max-age=2592000, immutable"
+  </FilesMatch>
+  
+  # HTML - revalidate frequently
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=86400, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+# Enable mod_rewrite for URL handling
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+</IfModule>

@@ -215,20 +215,20 @@ nav #entw span.entwbtn:hover {
 }
 
 footer {
-    background-color: #4a5559 !important;
-    border-top: 4px solid #212529;
+    background-color: #2d3437 !important;
+    border-top: 4px solid #1a1e20;
     font-size: 0.9em;
     margin-top: 50px;
     padding: 0;
     position: relative;
     clear: both;
-    color: #a8b0b3;
+    color: #d4dce0;
 }
 
 footer a {
     text-decoration: none;
     font-size: 13px;
-    color: #a8b0b3;
+    color: #d4dce0;
 }
 
 footer li {
@@ -245,7 +245,7 @@ footer p {
     font-size: 13px;
     line-height: 26px;
     padding-bottom: 5px !important;
-    color: #a8b0b3;
+    color: #d4dce0;
 }
 
 footer .social-icons li {
@@ -282,6 +282,10 @@ footer .social-icons-location a:hover i {
 
 footer ul.social-icons {
     padding-left: 0px;
+}
+
+.text-color-light {
+    color: #d4dce0;
 }
 
 /* 404.html */
