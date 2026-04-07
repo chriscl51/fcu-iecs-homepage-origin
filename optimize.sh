@@ -91,8 +91,8 @@ generate_webp() {
             
             if [ $? -eq 0 ]; then
                 count=$((count+1))
-                before=$(du -b "$img" | cut -f1)
-                after=$(du -b "${img%.*}.webp" | cut -f1)
+                before=$(stat -f%z "$img")
+                after=$(stat -f%z "${img%.*}.webp")
                 saving=$((before - after))
                 percent=$((saving * 100 / before))
                 
@@ -277,25 +277,27 @@ full_suite() {
 # Main Loop
 ##############################################
 main() {
-    while true; do
+    if [ -n "$1" ]; then
+        choice=$1
+    else
         show_menu
-        
-        case $choice in
-            1) check_dependencies ;;
-            2) check_dependencies && generate_webp ;;
-            3) analyze_css ;;
-            4) analyze_javascript ;;
-            5) generate_image_stats ;;
-            6) check_compression ;;
-            7) generate_report ;;
-            8) full_suite ;;
-            9) print_success "Goodbye!"; exit 0 ;;
-            *) print_error "Invalid option. Please select 1-9." ;;
-        esac
-    done
+    fi
+    
+    case $choice in
+        1) check_dependencies ;;
+        2) check_dependencies && generate_webp ;;
+        3) analyze_css ;;
+        4) analyze_javascript ;;
+        5) generate_image_stats ;;
+        6) check_compression ;;
+        7) generate_report ;;
+        8) full_suite ;;
+        9) print_success "Goodbye!"; exit 0 ;;
+        *) print_error "Invalid option: $choice";;
+    esac
 }
 
 # Run main if script is executed directly
 if [ "${BASH_SOURCE[0]}" == "${0}" ]; then
-    main
+    main "$1"
 fi
